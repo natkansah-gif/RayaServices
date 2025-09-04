@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAYA ADMIN SERVICE - Academic Terms</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --secondary: #6c757d;
+      --success: #4cc9f0;
+      --info: #3a0ca3;
+      --warning: #f72585;
+      --danger: #e63946;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --term-1: #4361ee;
+      --term-2: #f72585;
+      --term-3: #4cc9f0;
+      --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text-primary: #2b2d42;
+      --text-secondary: #6c757d;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .dark-mode {
+      --bg-gradient: linear-gradient(120deg, #2b2d42 0%, #1a1a2e 100%);
+      --card-bg: rgba(43, 45, 66, 0.85);
+      --glass-bg: rgba(26, 26, 46, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #edf2f4;
+      --text-secondary: #8d99ae;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    
+    body {
+      background: var(--bg-gradient);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 20px;
+    }
+    
+    .app-header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      padding: 1.2rem 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .app-header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    
+    .section-title {
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.8rem;
+      font-weight: 600;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .card {
+      background: var(--card-bg);
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .card-header {
+      background: transparent;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--text-primary);
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    
+    .dash-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 1.8rem;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--glass-border);
+    }
+    
+    .dash-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .dash-card .icon {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1.2rem;
+      font-size: 1.8rem;
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .students .icon { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+    .invoices .icon { background: linear-gradient(135deg, var(--info) 0%, #560bad 100%); }
+    .paid .icon { background: linear-gradient(135deg, var(--success) 0%, #4895ef 100%); }
+    .outstanding .icon { background: linear-gradient(135deg, var(--warning) 0%, #f72585 100%); }
+    
+    .dash-card .info h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      color: var(--text-primary);
+    }
+    
+    .dash-card .info p {
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+    
+    .btn-toggle {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      border-radius: 30px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    
+    .btn-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+    
+    .form-control, .form-select {
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #e9ecef;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+      border-color: var(--primary);
+    }
+    
+    .btn {
+      border-radius: 12px;
+      padding: 0.9rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, var(--success) 0%, #4895ef 100%);
+    }
+    
+    .btn-info {
+      background: linear-gradient(135deg, var(--info) 0%, #560bad 100%);
+    }
+    
+    .btn-warning {
+      background: linear-gradient(135deg, var(--warning) 0%, #f72585 100%);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger) 0%, #f72585 100%);
+    }
+    
+    .table {
+      color: var(--text-primary);
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+    }
+    
+    .table th {
+      font-weight: 600;
+      color: var(--text-primary);
+      border-top: none;
+      background: var(--glass-bg);
+      padding: 1rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .table td {
+      padding: 1rem;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .table tr:hover {
+      background: var(--glass-bg);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 0.6rem;
+    }
+    
+    .action-btn {
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .action-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .badge {
+      padding: 0.5rem 0.9rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    
+    .badge-term-1 {
+      background: var(--term-1);
+      color: white;
+    }
+    
+    .badge-term-2 {
+      background: var(--term-2);
+      color: white;
+    }
+    
+    .badge-term-3 {
+      background: var(--term-3);
+      color: white;
+    }
+    
+    .receipt-modal {
+      display: none;
+      position: fixed;
+      z-index: 1050;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    
+    .receipt-content {
+      background: var(--card-bg);
+      margin: 5% auto;
+      padding: 2.5rem;
+      border-radius: 20px;
+      width: 85%;
+      max-width: 650px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      animation: modalFadeIn 0.4s ease-out;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .receipt-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .receipt-details {
+      margin-bottom: 2rem;
+      background: var(--glass-bg);
+      padding: 1.5rem;
+      border-radius: 16px;
+    }
+    
+    .receipt-details p {
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--glass-border);
+    }
+    
+    .receipt-details p:last-child {
+      border-bottom: none;
+    }
+    
+    .receipt-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    /* Animation for dashboard cards */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .dash-card {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    .dash-card:nth-child(1) { animation-delay: 0.1s; }
+    .dash-card:nth-child(2) { animation-delay: 0.2s; }
+    .dash-card:nth-child(3) { animation-delay: 0.3s; }
+    .dash-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    /* Term selector */
+    .term-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .term-btn {
+      flex: 1;
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: var(--glass-bg);
+      color: var(--text-primary);
+    }
+    
+    .term-btn.active {
+      color: white;
+    }
+    
+    .term-btn.term-1.active {
+      background: var(--term-1);
+    }
+    
+    .term-btn.term-2.active {
+      background: var(--term-2);
+    }
+    
+    .term-btn.term-3.active {
+      background: var(--term-3);
+    }
+    
+    /* Student photo styling */
+    .student-photo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--glass-border);
+    }
+    
+    /* Download button */
+    .download-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    /* Notification styling */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1060;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      animation: slideIn 0.3s ease-out;
+      max-width: 300px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .receipt-actions {
+        flex-direction: column;
+      }
+      
+      .app-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .term-selector {
+        flex-direction: column;
+      }
+      
+      .download-btn {
+        bottom: 10px;
+        right: 10px;
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    /* Notification animations */
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="app-header">
+    <h1><i class="fas fa-graduation-cap me-2"></i>RAYA ADMIN SERVICE</h1>
+    <button id="themeToggle" class="btn-toggle"><i class="fas fa-moon"></i> Dark Mode</button>
+  </header>
+
+  <main class="container my-4">
+    <!-- Academic Year Selector -->
+    <section id="academicYear" class="mb-4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-calendar-alt me-2"></i>Academic Year & Term
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <select class="form-select" id="academicYearSelect">
+                <option value="2023-2024">2023-2024</option>
+                <option value="2024-2025" selected>2024-2025</option>
+                <option value="2025-2026">2025-2026</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <div class="term-selector">
+                <button class="term-btn term-1 active" data-term="1">Term 1</button>
+                <button class="term-btn term-2" data-term="2">Term 2</button>
+                <button class="term-btn term-3" data-term="3">Term 3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="mb-4">
+      <h2 class="section-title"><i class="fas fa-chart-line"></i> Dashboard Overview - <span id="currentTermText">Term 1</span></h2>
+      <div class="dashboard-grid">
+        <div class="dash-card students">
+          <div class="icon"><i class="fas fa-users"></i></div>
+          <div class="info"><h3 id="statStudents">0</h3><p>Students</p></div>
+        </div>
+        <div class="dash-card invoices">
+          <div class="icon"><i class="fas fa-file-invoice"></i></div>
+          <div class="info"><h3 id="statInvoices">0</h3><p>Invoices</p></div>
+        </div>
+        <div class="dash-card paid">
+          <div class="icon"><i class="fas fa-check-circle"></i></div>
+          <div class="info"><h3 id="statPaid">0</h3><p>Paid</p></div>
+        </div>
+        <div class="dash-card outstanding">
+          <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="info"><h3 id="statOutstanding">0</h3><p>Outstanding</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="mb-4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-users me-2"></i>Students
+        </div>
+        <div class="card-body">
+          <form id="studentForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" name="name" placeholder="Student Name" required>
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" name="className" placeholder="Class">
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" name="phone" placeholder="Phone Number" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" name="email" placeholder="Email">
+              </div>
+              <div class="col-12">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="term1" id="term1Check" checked>
+                  <label class="form-check-label" for="term1Check">Term 1</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="term2" id="term2Check" checked>
+                  <label class="form-check-label" for="term2Check">Term 2</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" name="term3" id="term3Check" checked>
+                  <label class="form-check-label" for="term3Check">Term 3</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="photoInput" class="form-label">Student Photo</label>
+                <input type="file" class="form-control" id="photoInput" name="photo" accept="image/*">
+                <div class="form-text">Upload a photo of the student (optional)</div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100"><i class="fas fa-plus-circle me-2"></i>Add Student</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Phone</th>
+                  <th>Terms</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invoices -->
+    <section id="invoices" class="mb-4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-file-invoice me-2"></i>Invoices
+        </div>
+        <div class="card-body">
+          <form id="invoiceForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <select class="form-select" name="studentId" required>
+                  <option value="">Select Student</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <select class="form-select" name="term" required>
+                  <option value="">Select Term</option>
+                  <option value="1">Term 1</option>
+                  <option value="2">Term 2</option>
+                  <option value="3">Term 3</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <input type="number" class="form-control" name="amount" placeholder="Amount" required>
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" name="description" placeholder="Description">
+              </div>
+              <div class="col-md-6">
+                <input type="date" class="form-control" name="dueDate">
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100"><i class="fas fa-plus-circle me-2"></i>Add Invoice</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                  <th>Term</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payments -->
+    <section id="payments" class="mb-4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-money-bill-wave me-2"></i>Payments
+        </div>
+        <div class="card-body">
+          <form id="paymentForm" class="mb-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <select class="form-select" name="studentId" required>
+                  <option value="">Select Student</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <select class="form-select" name="invoiceId">
+                  <option value="">Invoice (optional)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <input type="number" class="form-control" name="amount" placeholder="Amount" required>
+              </div>
+              <div class="col-md-6">
+                <input type="date" class="form-control" name="date">
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100"><i class="fas fa-plus-circle me-2"></i>Add Payment</button>
+              </div>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Term</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="paymentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Management -->
+    <section id="dataManagement" class="mb-4">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-database me-2"></i>Data Management
+        </div>
+        <div class="card-body">
+          <div class="d-flex gap-2 flex-wrap">
+            <button id="saveLocalBtn" class="btn btn-info"><i class="fas fa-save me-2"></i>Save to Local Drive</button>
+            <button id="saveGoogleBtn" class="btn btn-warning"><i class="fab fa-google-drive me-2"></i>Save to Google Drive</button>
+            <button id="loadLocalBtn" class="btn btn-success"><i class="fas fa-folder-open me-2"></i>Load from Local</button>
+            <button id="exportCsvBtn" class="btn btn-primary"><i class="fas fa-file-csv me-2"></i>Export as CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="receipt-modal">
+    <div class="receipt-content">
+      <div class="receipt-header">
+        <h3><i class="fas fa-receipt me-2"></i>Payment Receipt</h3>
+        <p id="receiptDate"></p>
+      </div>
+      <div class="receipt-details">
+        <p><strong>Student:</strong> <span id="receiptStudent"></span></p>
+        <p><strong>Amount:</strong> $<span id="receiptAmount"></span></p>
+        <p><strong>Description:</strong> <span id="receiptDescription"></span></p>
+        <p><strong>Term:</strong> <span id="receiptTerm"></span></p>
+        <p><strong>Payment Date:</strong> <span id="receiptPaymentDate"></span></p>
+        <p><strong>Transaction ID:</strong> <span id="receiptTransactionId"></span></p>
+      </div>
+      <div class="receipt-actions">
+        <button id="sendWhatsAppBtn" class="btn btn-success"><i class="fab fa-whatsapp me-2"></i>Send via WhatsApp</button>
+        <button id="sendSmsBtn" class="btn btn-info"><i class="fas fa-sms me-2"></i>Send via SMS</button>
+        <button id="closeReceiptBtn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Button -->
+  <div class="download-btn" title="Download as HTML file" onclick="downloadAsHtml()">
+    <i class="fas fa-download fa-lg"></i>
+  </div>
+
+  <footer class="p-3 text-center text-muted">
+    <p>© 2025 Raya Golden School | Academic Terms Management System</p>
+  </footer>
+
+  <script>
+    // Data storage
+    let students = [];
+    let invoices = [];
+    let payments = [];
+    let currentTerm = 1;
+    let academicYear = "2024-2025";
+
+    // DOM elements
+    const studentForm = document.getElementById('studentForm');
+    const invoiceForm = document.getElementById('invoiceForm');
+    const paymentForm = document.getElementById('paymentForm');
+    const studentTableBody = document.getElementById('studentTableBody');
+    const invoiceTableBody = document.getElementById('invoiceTableBody');
+    const paymentTableBody = document.getElementById('paymentTableBody');
+    const studentSelect = document.querySelector('select[name="studentId"]');
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTermText = document.getElementById('currentTermText');
+    const photoInput = document.getElementById('photoInput');
+    
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Raya Admin Service initialized');
+      loadData();
+      setupTermSelector();
+      renderStudents();
+      renderInvoices();
+      renderPayments();
+      updateDashboard();
+      
+      // Event listeners
+      studentForm.addEventListener('submit', addStudent);
+      invoiceForm.addEventListener('submit', addInvoice);
+      paymentForm.addEventListener('submit', addPayment);
+      themeToggle.addEventListener('click', toggleTheme);
+      
+      document.getElementById('saveLocalBtn').addEventListener('click', saveToLocal);
+      document.getElementById('loadLocalBtn').addEventListener('click', loadFromLocal);
+      document.getElementById('exportCsvBtn').addEventListener('click', exportToCsv);
+      document.getElementById('closeReceiptBtn').addEventListener('click', closeReceipt);
+      document.getElementById('sendWhatsAppBtn').addEventListener('click', sendWhatsApp);
+      document.getElementById('sendSmsBtn').addEventListener('click', sendSms);
+      document.getElementById('academicYearSelect').addEventListener('change', function() {
+        academicYear = this.value;
+        updateDashboard();
+        renderInvoices();
+        renderPayments();
+      });
+      
+      // Google Drive button (simulated)
+      document.getElementById('saveGoogleBtn').addEventListener('click', function() {
+        alert('Google Drive integration would require server-side setup with OAuth. This is a frontend simulation.');
+        saveToLocal(); // Fallback to local save
+      });
+    });
+
+    // Setup term selector
+    function setupTermSelector() {
+      const termButtons = document.querySelectorAll('.term-btn');
+      termButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          termButtons.forEach(btn => btn.classList.remove('active'));
+          // Add active class to clicked button
+          this.classList.add('active');
+          // Update current term
+          currentTerm = parseInt(this.getAttribute('data-term'));
+          currentTermText.textContent = `Term ${currentTerm}`;
+          // Update displays
+          updateDashboard();
+          renderInvoices();
+          renderPayments();
+        });
+      });
+    }
+
+    // Load data from localStorage
+    function loadData() {
+      try {
+        const savedData = localStorage.getItem('rayaAdminData');
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          students = data.students || [];
+          invoices = data.invoices || [];
+          payments = data.payments || [];
+        }
+      } catch (e) {
+        console.error('Error loading data from localStorage:', e);
+        showNotification('Error loading saved data', 'error');
+      }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+      try {
+        const data = {
+          students,
+          invoices,
+          payments
+        };
+        localStorage.setItem('rayaAdminData', JSON.stringify(data));
+      } catch (e) {
+        console.error('Error saving data to localStorage:', e);
+        showNotification('Error saving data', 'error');
+      }
+    }
+
+    // Add a new student
+    function addStudent(e) {
+      e.preventDefault();
+      const formData = new FormData(studentForm);
+      const student = {
+        id: Date.now().toString(),
+        name: formData.get('name'),
+        className: formData.get('className'),
+        phone: formData.get('phone'),
+        email: formData.get('email'),
+        terms: {
+          term1: formData.get('term1') === 'on',
+          term2: formData.get('term2') === 'on',
+          term3: formData.get('term3') === 'on'
+        },
+        photo: null
+      };
+      
+      // Handle photo upload
+      const photoFile = photoInput.files[0];
+      if (photoFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          student.photo = e.target.result;
+          students.push(student);
+          saveData();
+          renderStudents();
+          updateDashboard();
+          studentForm.reset();
+          showNotification('Student added successfully!', 'success');
+        };
+        reader.readAsDataURL(photoFile);
+      } else {
+        students.push(student);
+        saveData();
+        renderStudents();
+        updateDashboard();
+        studentForm.reset();
+        showNotification('Student added successfully!', 'success');
+      }
+    }
+
+    // Add a new invoice
+    function addInvoice(e) {
+      e.preventDefault();
+      const formData = new FormData(invoiceForm);
+      const studentId = formData.get('studentId');
+      const term = formData.get('term');
+      const student = students.find(s => s.id === studentId);
+      
+      if (!student) {
+        showNotification('Please select a valid student', 'error');
+        return;
+      }
+      
+      if (!term) {
+        showNotification('Please select a term', 'error');
+        return;
+      }
+      
+      const invoice = {
+        id: Date.now().toString(),
+        studentId,
+        studentName: student.name,
+        amount: parseFloat(formData.get('amount')),
+        description: formData.get('description'),
+        dueDate: formData.get('dueDate'),
+        term: parseInt(term),
+        academicYear: academicYear,
+        status: 'Outstanding'
+      };
+      
+      invoices.push(invoice);
+      saveData();
+      renderInvoices();
+      updateDashboard();
+      invoiceForm.reset();
+      
+      // Show success notification
+      showNotification('Invoice added successfully!', 'success');
+    }
+
+    // Add a new payment
+    function addPayment(e) {
+      e.preventDefault();
+      const formData = new FormData(paymentForm);
+      const studentId = formData.get('studentId');
+      const invoiceId = formData.get('invoiceId');
+      const student = students.find(s => s.id === studentId);
+      
+      if (!student) {
+        showNotification('Please select a valid student', 'error');
+        return;
+      }
+      
+      const payment = {
+        id: Date.now().toString(),
+        studentId,
+        studentName: student.name,
+        invoiceId: invoiceId || null,
+        amount: parseFloat(formData.get('amount')),
+        date: formData.get('date') || new Date().toISOString().split('T')[0],
+        academicYear: academicYear
+      };
+      
+      // If paying a specific invoice, get the term from that invoice
+      if (invoiceId) {
+        const invoice = invoices.find(inv => inv.id === invoiceId);
+        if (invoice) {
+          payment.term = invoice.term;
+          invoice.status = 'Paid';
+        }
+      } else {
+        // Otherwise, use the current term
+        payment.term = currentTerm;
+      }
+      
+      payments.push(payment);
+      saveData();
+      renderPayments();
+      renderInvoices();
+      updateDashboard();
+      paymentForm.reset();
+      
+      // Generate and show receipt
+      generateReceipt(payment, student);
+      
+      // Show success notification
+      showNotification('Payment recorded successfully!', 'success');
+    }
+
+    // Render students table
+    function renderStudents() {
+      studentTableBody.innerHTML = '';
+      studentSelect.innerHTML = '<option value="">Select Student</option>';
+      
+      students.forEach(student => {
+        const activeTerms = [];
+        if (student.terms.term1) activeTerms.push('1');
+        if (student.terms.term2) activeTerms.push('2');
+        if (student.terms.term3) activeTerms.push('3');
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${student.photo ? `<img src="${student.photo}" class="student-photo" alt="${student.name}">` : '<i class="fas fa-user-circle fa-2x"></i>'}</td>
+          <td>${student.name}</td>
+          <td>${student.className || '-'}</td>
+          <td>${student.phone}</td>
+          <td>
+            ${student.terms.term1 ? '<span class="badge badge-term-1 me-1">T1</span>' : ''}
+            ${student.terms.term2 ? '<span class="badge badge-term-2 me-1">T2</span>' : ''}
+            ${student.terms.term3 ? '<span class="badge badge-term-3 me-1">T3</span>' : ''}
+          </td>
+          <td class="action-buttons">
+            <button class="btn btn-sm btn-info action-btn" onclick="editStudent('${student.id}')"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-danger action-btn" onclick="deleteStudent('${student.id}')"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        studentTableBody.appendChild(row);
+        
+        // Add to student select dropdown
+        const option = document.createElement('option');
+        option.value = student.id;
+        option.textContent = student.name;
+        studentSelect.appendChild(option);
+      });
+      
+      // Also update payment form student select
+      const paymentStudentSelect = document.querySelector('#paymentForm select[name="studentId"]');
+      paymentStudentSelect.innerHTML = '<option value="">Select Student</option>';
+      students.forEach(student => {
+        const option = document.createElement('option');
+        option.value = student.id;
+        option.textContent = student.name;
+        paymentStudentSelect.appendChild(option);
+      });
+      
+      // Update invoice form student select
+      const invoiceStudentSelect = document.querySelector('#invoiceForm select[name="studentId"]');
+      invoiceStudentSelect.innerHTML = '<option value="">Select Student</option>';
+      students.forEach(student => {
+        const option = document.createElement('option');
+        option.value = student.id;
+        option.textContent = student.name;
+        invoiceStudentSelect.appendChild(option);
+      });
+    }
+
+    // Render invoices table
+    function renderInvoices() {
+      invoiceTableBody.innerHTML = '';
+      
+      const filteredInvoices = invoices.filter(inv => 
+        inv.term === currentTerm && inv.academicYear === academicYear
+      );
+      
+      filteredInvoices.forEach(invoice => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${invoice.studentName}</td>
+          <td>$${invoice.amount.toFixed(2)}</td>
+          <td>${invoice.description || '-'}</td>
+          <td><span class="badge badge-term-${invoice.term}">Term ${invoice.term}</span></td>
+          <td>${invoice.dueDate || '-'}</td>
+          <td><span class="badge ${invoice.status === 'Paid' ? 'bg-success' : 'bg-warning'}">${invoice.status}</span></td>
+          <td class="action-buttons">
+            <button class="btn btn-sm btn-danger action-btn" onclick="deleteInvoice('${invoice.id}')"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        invoiceTableBody.appendChild(row);
+      });
+    }
+
+    // Render payments table
+    function renderPayments() {
+      paymentTableBody.innerHTML = '';
+      
+      const filteredPayments = payments.filter(payment => 
+        payment.term === currentTerm && payment.academicYear === academicYear
+      );
+      
+      filteredPayments.forEach(payment => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${payment.studentName}</td>
+          <td>$${payment.amount.toFixed(2)}</td>
+          <td>${payment.date}</td>
+          <td><span class="badge badge-term-${payment.term}">Term ${payment.term}</span></td>
+          <td class="action-buttons">
+            <button class="btn btn-sm btn-info action-btn" onclick="showReceipt('${payment.id}')"><i class="fas fa-receipt"></i></button>
+            <button class="btn btn-sm btn-danger action-btn" onclick="deletePayment('${payment.id}')"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        paymentTableBody.appendChild(row);
+      });
+    }
+
+    // Update dashboard statistics
+    function updateDashboard() {
+      // Count students enrolled in the current term
+      const termStudents = students.filter(student => {
+        if (currentTerm === 1) return student.terms.term1;
+        if (currentTerm === 2) return student.terms.term2;
+        if (currentTerm === 3) return student.terms.term3;
+        return false;
+      }).length;
+      
+      // Count invoices for current term and academic year
+      const termInvoices = invoices.filter(inv => 
+        inv.term === currentTerm && inv.academicYear === academicYear
+      ).length;
+      
+      // Count paid invoices for current term and academic year
+      const termPaid = invoices.filter(inv => 
+        inv.term === currentTerm && inv.academicYear === academicYear && inv.status === 'Paid'
+      ).length;
+      
+      // Count outstanding invoices for current term and academic year
+      const termOutstanding = invoices.filter(inv => 
+        inv.term === currentTerm && inv.academicYear === academicYear && inv.status === 'Outstanding'
+      ).length;
+      
+      document.getElementById('statStudents').textContent = termStudents;
+      document.getElementById('statInvoices').textContent = termInvoices;
+      document.getElementById('statPaid').textContent = termPaid;
+      document.getElementById('statOutstanding').textContent = termOutstanding;
+    }
+
+    // Generate receipt
+    function generateReceipt(payment, student) {
+      const receiptModal = document.getElementById('receiptModal');
+      document.getElementById('receiptDate').textContent = new Date().toLocaleDateString();
+      document.getElementById('receiptStudent').textContent = student.name;
+      document.getElementById('receiptAmount').textContent = payment.amount.toFixed(2);
+      document.getElementById('receiptDescription').textContent = `Payment for Term ${payment.term}`;
+      document.getElementById('receiptTerm').textContent = `Term ${payment.term}`;
+      document.getElementById('receiptPaymentDate').textContent = payment.date;
+      document.getElementById('receiptTransactionId').textContent = payment.id;
+      
+      // Store current payment and student for messaging
+      receiptModal.currentPayment = payment;
+      receiptModal.currentStudent = student;
+      
+      receiptModal.style.display = 'block';
+    }
+
+    // Show receipt for existing payment
+    function showReceipt(paymentId) {
+      const payment = payments.find(p => p.id === paymentId);
+      if (!payment) return;
+      
+      const student = students.find(s => s.id === payment.studentId);
+      if (!student) return;
+      
+      generateReceipt(payment, student);
+    }
+
+    // Close receipt modal
+    function closeReceipt() {
+      document.getElementById('receiptModal').style.display = 'none';
+    }
+
+    // Send receipt via WhatsApp
+    function sendWhatsApp() {
+      const modal = document.getElementById('receiptModal');
+      const payment = modal.currentPayment;
+      const student = modal.currentStudent;
+      
+      if (!payment || !student) return;
+      
+      const message = `Payment Receipt%0A%0AStudent: ${student.name}%0AAmount: $${payment.amount.toFixed(2)}%0ATerm: ${payment.term}%0ADate: ${payment.date}%0ATransaction ID: ${payment.id}%0A%0AThank you for your payment!`;
+      const whatsappUrl = `https://wa.me/${student.phone}?text=${message}`;
+      
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Send receipt via SMS
+    function sendSms() {
+      const modal = document.getElementById('receiptModal');
+      const payment = modal.currentPayment;
+      const student = modal.currentStudent;
+      
+      if (!payment || !student) return;
+      
+      const message = `Payment Receipt: Student: ${student.name}, Amount: $${payment.amount.toFixed(2)}, Term: ${payment.term}, Date: ${payment.date}, Transaction ID: ${payment.id}. Thank you!`;
+      const smsUrl = `sms:${student.phone}?body=${encodeURIComponent(message)}`;
+      
+      window.location.href = smsUrl;
+    }
+
+    // Save data to local drive
+    function saveToLocal() {
+      const dataStr = JSON.stringify({ students, invoices, payments }, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      
+      const url = URL.createObjectURL(dataBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'raya-admin-data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showNotification('Data saved to local drive successfully!', 'success');
+    }
+
+    // Load data from local drive
+    function loadFromLocal() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      
+      input.onchange = e => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          try {
+            const data = JSON.parse(e.target.result);
+            students = data.students || [];
+            invoices = data.invoices || [];
+            payments = data.payments || [];
+            
+            saveData();
+            renderStudents();
+            renderInvoices();
+            renderPayments();
+            updateDashboard();
+            
+            showNotification('Data loaded successfully!', 'success');
+          } catch (err) {
+            showNotification('Error loading data: Invalid file format', 'error');
+          }
+        };
+        
+        reader.readAsText(file);
+      };
+      
+      input.click();
+    }
+
+    // Export data to CSV
+    function exportToCsv() {
+      // Students CSV
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "Students\n";
+      csvContent += "Name,Class,Phone,Email,Term 1,Term 2,Term 3\n";
+      students.forEach(student => {
+        csvContent += `${student.name},${student.className || ''},${student.phone},${student.email || ''},${student.terms.term1 ? 'Yes' : 'No'},${student.terms.term2 ? 'Yes' : 'No'},${student.terms.term3 ? 'Yes' : 'No'}\n`;
+      });
+      
+      csvContent += "\nInvoices\n";
+      csvContent += "Student,Amount,Description,Term,Academic Year,Due Date,Status\n";
+      invoices.forEach(invoice => {
+        csvContent += `${invoice.studentName},${invoice.amount},${invoice.description || ''},${invoice.term},${invoice.academicYear},${invoice.dueDate || ''},${invoice.status}\n`;
+      });
+      
+      csvContent += "\nPayments\n";
+      csvContent += "Student,Amount,Date,Term,Academic Year,Invoice ID\n";
+      payments.forEach(payment => {
+        csvContent += `${payment.studentName},${payment.amount},${payment.date},${payment.term},${payment.academicYear},${payment.invoiceId || ''}\n`;
+      });
+      
+      const encodedUri = encodeURI(csvContent);
+      const a = document.createElement('a');
+      a.href = encodedUri;
+      a.download = 'raya-admin-data.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      showNotification('Data exported to CSV successfully!', 'success');
+    }
+
+    // Toggle dark mode
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        showNotification('Dark mode enabled', 'info');
+      } else {
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        showNotification('Light mode enabled', 'info');
+      }
+    }
+
+    // Show notification
+    function showNotification(message, type) {
+      // Remove any existing notifications
+      const existingNotification = document.querySelector('.notification');
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+      
+      const notification = document.createElement('div');
+      notification.className = `notification alert alert-${type === 'error' ? 'danger' : type}`;
+      notification.textContent = message;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1060;
+        padding: 12px 20px;
+        border-radius: 10px;
+        box-shadow: var(--shadow-md);
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Remove notification after 3 seconds
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.style.animation = 'slideOut 0.3s ease-in';
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.remove();
+            }
+          }, 300);
+        }
+      }, 3000);
+    }
+
+    // Delete student
+    function deleteStudent(id) {
+      if (confirm('Are you sure you want to delete this student?')) {
+        students = students.filter(s => s.id !== id);
+        invoices = invoices.filter(inv => inv.studentId !== id);
+        payments = payments.filter(p => p.studentId !== id);
+        
+        saveData();
+        renderStudents();
+        renderInvoices();
+        renderPayments();
+        updateDashboard();
+        
+        showNotification('Student deleted successfully!', 'success');
+      }
+    }
+
+    // Delete invoice
+    function deleteInvoice(id) {
+      if (confirm('Are you sure you want to delete this invoice?')) {
+        invoices = invoices.filter(inv => inv.id !== id);
+        saveData();
+        renderInvoices();
+        updateDashboard();
+        
+        showNotification('Invoice deleted successfully!', 'success');
+      }
+    }
+
+    // Delete payment
+    function deletePayment(id) {
+      if (confirm('Are you sure you want to delete this payment?')) {
+        const payment = payments.find(p => p.id === id);
+        if (payment && payment.invoiceId) {
+          // Update invoice status back to Outstanding
+          const invoice = invoices.find(inv => inv.id === payment.invoiceId);
+          if (invoice) {
+            invoice.status = 'Outstanding';
+          }
+        }
+        
+        payments = payments.filter(p => p.id !== id);
+        saveData();
+        renderPayments();
+        renderInvoices();
+        updateDashboard();
+        
+        showNotification('Payment deleted successfully!', 'success');
+      }
+    }
+
+    // Edit student (placeholder)
+    function editStudent(id) {
+      const student = students.find(s => s.id === id);
+      if (!student) return;
+      
+      // In a real application, you would populate a form for editing
+      showNotification(`Edit functionality for ${student.name} would be implemented here`, 'info');
+    }
+
+    // Download as HTML file
+    function downloadAsHtml() {
+      // Get the current HTML content
+      const htmlContent = `<!DOCTYPE html>${document.documentElement.outerHTML}`;
+      
+      // Create a blob from the HTML content
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      
+      // Create a download link
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'raya-admin-system.html';
+      
+      // Trigger the download
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      showNotification('HTML file downloaded successfully!', 'success');
+    }
+  </script>
+</body>
+</html>
